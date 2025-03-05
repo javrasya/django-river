@@ -1,10 +1,11 @@
 from django.db import models
+from workflow.models import Actor
 
 class EmailLayout(models.Model):
     """
     Model to store custom email html or texts for different actors.
     """
-    actor = models.CharField(max_length=50, unique=True)
+    actor = models.ForeignKey(Actor, on_delete=models.CASCADE, related_name='email_layouts') # Add a foreign key
     name = models.CharField(max_length=100, unique=True)
     subject = models.CharField(max_length=255)
     body = models.TextField()
