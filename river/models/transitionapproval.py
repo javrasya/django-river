@@ -9,10 +9,10 @@ from river.models.transition import Transition
 try:
     from django.contrib.contenttypes.fields import GenericForeignKey
 except ImportError:
-    from django.contrib.contenttypes.generic import GenericForeignKey
+    from django.contrib.contenttypes import GenericForeignKey
 
 from django.db import models
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 
 from river.models.base_model import BaseModel
 from river.models.managers.transitionapproval import TransitionApprovalManager
